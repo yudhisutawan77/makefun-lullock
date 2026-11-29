@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lullock — a slow bedtime puzzle</title>
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #10182e; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #e8e2d4;
+    -webkit-user-select: none; user-select: none;
+  }
+  #stage { position: fixed; inset: 0; }
+  #pond { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #pond.dragging { cursor: grabbing; }
+  .overlay {
+    position: fixed; left: 0; right: 0; text-align: center;
+    pointer-events: none; z-index: 3;
+  }
+  #titleCard { top: 4.5%; }
+  #titleCard h1 {
+    font-size: clamp(34px, 5vw, 58px); font-weight: 400; letter-spacing: .35em;
+    text-indent: .35em; color: #f2ead8; text-shadow: 0 2px 24px rgba(0,0,0,.45);
+  }
+  #titleCard p.sub {
+    margin-top: 10px; font-style: italic; font-size: clamp(14px, 1.8vw, 19px);
+    color: #cfc8b8; opacity: .92;
+  }
+  #hint {
+    bottom: 4.5%; font-size: clamp(13px, 1.6vw, 17px); font-style: italic;
+    color: #d8d0bf; opacity: .85; text-shadow: 0 1px 10px rgba(0,0,0,.5);
+    transition: opacity 1.2s ease;
+  }
+  #hint.faded { opacity: 0; }
+  #beginBtn {
+    pointer-events: auto; margin-top: 16px;
+    font-family: Georgia, serif; font-size: 17px; letter-spacing: .18em;
+    color: #f2ead8; background: rgba(20, 28, 52, .55);
+    border: 1px solid rgba(242, 234, 216, .45); border-radius: 999px;
+    padding: 13px 34px; cursor: pointer;
+    transition: background .6s ease, border-color .6s ease;
+  }
+  #beginBtn:hover { background: rgba(52, 64, 104, .65); border-color: rgba(242, 234, 216, .8); }
+  #breath { display: none; inset: 0; align-items: center; justify-content: center; flex-direction: column; }
+  #breath.on { display: flex; }
+  #breathDisc {
+    width: 148px; height: 148px; border-radius: 50%;
+    background: radial-gradient(circle at 50% 42%, #fdf6e3 0%, #f3dfae 46%, #d9b96f 78%, rgba(217,185,111,0) 100%);
+    box-shadow: 0 0 90px 30px rgba(243, 223, 174, .28);
+    transform: scale(.72); opacity: .92;
+  }
+  #breathText {
+    margin-top: 44px; font-size: clamp(19px, 2.4vw, 26px); font-style: italic;
+    letter-spacing: .12em; color: #efe8d6;
+  }
+  #breathCount { margin-top: 12px; font-size: 14px; letter-spacing: .3em; color: #b9b29e; }
+  #rest { display: none; inset: 0; align-items: center; justify-content: center; flex-direction: column; }
+  #rest.on { display: flex; }
+  #rest h2 { font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: .28em; text-indent: .28em; color: #f2ead8; }
+  #rest p { margin-top: 14px; font-style: italic; font-size: 17px; color: #cfc8b8; }
+  #againBtn {
+    pointer-events: auto; margin-top: 34px;
+    font-family: Georgia, serif; font-size: 15px; letter-spacing: .18em;
+    color: #e8e2d4; background: transparent;
+    border: 1px solid rgba(232, 226, 212, .4); border-radius: 999px;
+    padding: 11px 30px; cursor: pointer;
+  }
+  #againBtn:hover { border-color: rgba(232, 226, 212, .85); }
+  #soundNote {
+    position: fixed; right: 16px; bottom: 12px; z-index: 3;
+    font-size: 12px; font-style: italic; color: #9d9684; opacity: .8;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="pond"></canvas></div>
+
+<div class="overlay" id="titleCard">
+  <h1>LULLOCK</h1>
+  <p class="sub">a slow puzzle for switching off</p>
+  <button id="beginBtn" type="button">begin, gently</button>
+</div>
+
+<div class="overlay" id="hint">drag the wheel, slowly — settle each lantern over its firefly</div>
+
+<div class="overlay" id="breath">
+  <div id="breathDisc"></div>
+  <div id="breathText">breathe in&hellip;</div>
+  <div id="breathCount">breath one of three</div>
+</div>
+
+<div class="overlay" id="rest">
+  <h2>GOOD NIGHT</h2>
+  <p>the pond is quiet now — sleep well</p>
+  <button id="againBtn" type="button">begin again</button>
+</div>
+
+<div id="soundNote">sound fades as the night deepens</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
